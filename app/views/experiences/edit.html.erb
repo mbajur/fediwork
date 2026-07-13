@@ -1,0 +1,7 @@
+<%= turbo_frame_tag dom_id(@experience) do %>
+  <% content_for :title, "Editing experience" %>
+
+  <%= render RubyUI::Heading(level: 2).new { "Editing experience" } %>
+
+  <%= render "form", experience: @experience %>
+<% end %>

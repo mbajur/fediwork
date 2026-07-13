@@ -1,0 +1,27 @@
+<%= form_with(model: [@profile, language]) do |form| %>
+  <% if language.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(language.errors.count, "error") %> prohibited this language from being saved:</h2>
+
+      <ul>
+        <% language.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :code, style: "display: block" %>
+    <%= form.select :code, I18nData.languages.map { |key, value| [value, key] }, { include_blank: true } %>
+  </div>
+
+  <div>
+    <%= form.label :proficiency, style: "display: block" %>
+    <%= form.select :proficiency, Language.proficiencies.keys.map { |key| [key.humanize, key] }, { include_blank: true } %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

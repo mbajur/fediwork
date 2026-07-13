@@ -1,0 +1,11 @@
+<% content_for :title, "New education" %>
+
+<h1>New education</h1>
+
+<%= render "form", education: @education %>
+
+<br>
+
+<div>
+  <%= link_to "Back to profile", profile_path(@profile) %>
+</div>
